@@ -5,14 +5,14 @@ export default function AppMain(){
     const [actors,setActors] = useState([])
 
     function getActors() {
-        const api_url = `https://lanciweb.github.io/demo/api/actresses/`
-        console.log("clicked");
+        const api_url = `https://lanciweb.github.io/demo/api/actors/`
 
         fetch(api_url)
         .then(res=>res.json())
         .then(data=>{
             setActors(data)
         })
+
         
     }
 
@@ -34,9 +34,9 @@ export default function AppMain(){
                         {actors.map(actor=>(
                             <div className="col" key={actor.id}>
                                 <div className="card align-items-center bg-success-subtle">
-                                    <h2 className="card-title">{actor.name}</h2>
-                                    <img src={actor.image} alt="immagini attrici"/>
                                     <div className="card-body fw-bold">
+                                        <img src={actor.image} alt="immagini attrici"/>
+                                        <h2 className="card-title">{actor.name}</h2>
                                         <p className="card-text">  
                                             <p>{actor.birth_year} {actor.nationality}</p>
                                         </p>
@@ -50,9 +50,9 @@ export default function AppMain(){
                                         </p>
                                         <p className="card-text text-danger">
                                             <h2>Film</h2>
-                                            <p>{actor.most_famous_movies[0]}</p>
-                                            <p>{actor.most_famous_movies[1]}</p>
-                                            <p>{actor.most_famous_movies[2]}</p>
+                                            <p>{actor.known_for[0]}</p>
+                                            <p>{actor.known_for[1]}</p>
+                                            <p>{actor.known_for[2]}</p>
                                         </p>
                                     </div>
                                 </div>
